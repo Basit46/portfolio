@@ -2,9 +2,10 @@ import coinvista from "./assets/coinvista.png";
 import alignhr from "./assets/alignhr.png";
 import schedio from "./assets/schedio.png";
 import pulsemeter from "./assets/pulsemeter.png";
-import discos from "./assets/discos.png";
+import discos from "./assets/discos.jpg";
 import paylink from "./assets/paylink.png";
 import dcl from "./assets/dcl.png";
+import naija from "./assets/naija.jpg";
 
 export const projects = [
   {
@@ -26,6 +27,12 @@ export const projects = [
     link: "https://align-hr.vercel.app/",
   },
   {
+    name: "Ilé Gida Ụlọ",
+    desc: "An online exhibition of Nigerian architecture, from earthen palaces to modern towers.",
+    img: naija,
+    link: "https://naija.basit.com.ng/",
+  },
+  {
     name: "DCL Medical",
     desc: "A modern clinic website with an AI chat assistant, WhatsApp appointment booking, and a Sanity-powered CMS for publishing health articles and announcements.",
     img: dcl,
@@ -45,7 +52,7 @@ export const projects = [
   },
   {
     name: "Nigerian Discos",
-    desc: "Real-time power distribution analytics platform tracking live grid performance across Nigeria's electricity distribution companies",
+    desc: "A live map of Nigeria's power grid, showing how much electricity each DISCO is getting and what GENCOs are producing.",
     img: discos,
     link: "https://discos.basit.com.ng/",
   },
