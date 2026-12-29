@@ -1,16 +1,15 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { lazy, useEffect, useRef, useState } from "react";
 import { HiOutlineArrowTrendingUp as Arrow } from "react-icons/hi2";
-import img1 from "../assets/img1.jpg";
-import img2 from "../assets/img2.jpg";
-import img3 from "../assets/img3.jpg";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import SplitType from "split-type";
-import ThreeD from "./ThreeD";
+import ClientOnly from "./ClientOnly";
+
+const ThreeD = lazy(() => import("./ThreeD"));
 
 gsap.registerPlugin(useGSAP);
 
-const Hero = () => {
+const Hero = ({ theme }) => {
   const [location, setLocation] = useState({});
   const [date, setDate] = useState("");
   useEffect(() => {
@@ -71,31 +70,24 @@ const Hero = () => {
       ref={heroRef}
       className="hero w-full relative h-screen pt-[150px] "
     >
-      <ThreeD />
+      <ClientOnly>
+        <ThreeD theme={theme} />
+      </ClientOnly>
 
       <h1 className="herotext1 relative z-[2] pl-[10%] lg:pl-[20%] ml-[-5px] sm:ml-[-10px] text-[7rem] xmd:text-[10rem] lg:text-[13rem] font-extrabold leading-none">
         I'm Basit
       </h1>
       <p className="herotext2 relative z-[2] pl-[10%] sm:pl-[20%] vsm:text-[1.3rem]">
-        A <span className="text-[#00FFFF]">creative</span> Website and App
-        developer
+        A creative Website and App developer
       </p>
 
       <div className="absolute z-[2] bottom-[50px] right-[10%] w-[30%] vsm:w-[20%] xmd:w-[10%]">
         <a
-          href="https://t.me/CodeBender"
+          href="https://www.linkedin.com/in/hassanbasit"
           target="blank"
           className="herotext4 flex justify-between py-[2px] border-b border-b-[gray]"
         >
-          <p className="text-[1.1rem]">Telegram</p>
-          <Arrow />
-        </a>
-        <a
-          href="https://x.com/Basit_js"
-          target="blank"
-          className="herotext4 flex justify-between py-[2px] border-b border-b-[gray]"
-        >
-          <p className="text-[1.1rem]">Twitter</p>
+          <p className="text-[1.1rem]">LinkedIn</p>
           <Arrow />
         </a>
         <a
@@ -122,22 +114,6 @@ const Hero = () => {
         </p>
         <p className="herotext3">{date}</p>
       </div>
-
-      <img
-        className="absolute bottom-[20%] vsm:bottom-0 left-[20%] vsm:left-[30%] w-[20%] md:w-[10%]"
-        src={img1}
-        alt="art"
-      />
-      <img
-        className="absolute top-[10%] right-[0%] w-[20%] md:w-[10%]"
-        src={img2}
-        alt="art"
-      />
-      <img
-        className="absolute bottom-[40%] sm:bottom-[20%] right-[30%] w-[20%] md:w-[10%]"
-        src={img3}
-        alt="art"
-      />
     </div>
   );
 };

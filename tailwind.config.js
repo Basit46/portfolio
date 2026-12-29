@@ -7,6 +7,11 @@ export default {
         vsm: "500px",
         xmd: "850px",
       },
+      colors: {
+        page: "rgb(var(--page) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+      },
       fontFamily: {
         Montserrat: ["Montserrat", "sans-serif"],
       },

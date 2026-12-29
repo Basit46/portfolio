@@ -1,8 +1,24 @@
-@import url("https://fonts.cdnfonts.com/css/cabinet-grotesk");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --page: 13 13 13;
+    --ink: 255 255 255;
+    --accent: 143 211 209;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --page: 245 245 243;
+    --ink: 13 13 13;
+    --accent: 15 118 110;
+    color-scheme: light;
+  }
+  body {
+    @apply bg-page text-ink;
+  }
+}
 
 @layer components {
   .lines-cont {
@@ -22,7 +38,7 @@
     @apply flex;
   }
   .cover-bars div {
-    @apply h-full bg-white  border-l border-l-[gray]/25 flex-1;
+    @apply h-full bg-ink border-l border-l-[gray]/25 flex-1;
   }
   .cover-bars div:last-child {
     @apply border-r border-r-[gray]/25;
@@ -32,7 +48,7 @@
   }
 
   .menu .bar {
-    @apply w-[10%] bg-white translate-y-[-100%];
+    @apply w-[10%] bg-ink translate-y-[-100%];
   }
   .menu .bar {
     @apply h-full border-l border-l-[gray]/50 flex-1;
@@ -45,7 +61,7 @@
   }
 
   .menu .menu-link {
-    @apply text-[5rem] sm:text-[7rem] opacity-0 translate-y-[20px] text-center font-extrabold text-black/95 leading-none cursor-pointer;
+    @apply text-[5rem] sm:text-[7rem] opacity-0 translate-y-[20px] text-center font-extrabold text-page leading-none cursor-pointer;
   }
 }
 

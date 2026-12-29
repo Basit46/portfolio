@@ -1,8 +1,9 @@
-import React, { useRef, useMemo } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { themeColors } from "../theme";
 
-const ParticleField = ({ mouse }) => {
+const ParticleField = ({ mouse, color }) => {
   const pointsRef = useRef();
   const count = 10000;
 
@@ -87,7 +88,7 @@ const ParticleField = ({ mouse }) => {
         />
       </bufferGeometry>
       <pointsMaterial
-        color="aqua"
+        color={color}
         size={0.018}
         sizeAttenuation
         transparent
@@ -97,7 +98,7 @@ const ParticleField = ({ mouse }) => {
   );
 };
 
-const Scene = () => {
+const Scene = ({ color }) => {
   const { size } = useThree();
   const mouse = useRef({ x: 0, y: 0 });
 
@@ -121,17 +122,32 @@ const Scene = () => {
     };
   }, [size]);
 
-  return <ParticleField mouse={mouse} />;
+  return <ParticleField mouse={mouse} color={color} />;
 };
 
-const ThreeD = () => {
+const ThreeD = ({ theme }) => {
+  const containerRef = useRef();
+  const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) =>
+      setIsVisible(entry.isIntersecting),
+    );
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="absolute top-0 left-0 w-full h-screen pointer-events-none">
+    <div
+      ref={containerRef}
+      className="absolute top-0 left-0 w-full h-screen pointer-events-none"
+    >
       <Canvas
+        frameloop={isVisible ? "always" : "never"}
         camera={{ position: [0, 0, 5], fov: 75 }}
         style={{ background: "transparent" }}
       >
-        <Scene />
+        <Scene color={themeColors[theme].accent} />
       </Canvas>
     </div>
   );

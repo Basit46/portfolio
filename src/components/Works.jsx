@@ -1,7 +1,6 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { projects } from "../works";
-import { HiOutlineArrowTrendingUp as Arrow } from "react-icons/hi2";
-import bg from "../assets/bg.jpg";
+import { HiArrowUpRight as Arrow } from "react-icons/hi2";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,98 +9,145 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const Works = () => {
   const worksRef = useRef();
+  const pointerRef = useRef({ x: null, y: null });
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeProject = projects[activeIndex];
 
   useGSAP(
     () => {
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: worksRef.current, start: "top 60%" },
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 1024px)", () => {
+        gsap.utils.toArray(".project-row").forEach((row, i) => {
+          ScrollTrigger.create({
+            trigger: row,
+            start: "top center",
+            end: "bottom center",
+            onToggle: ({ isActive }) => isActive && setActiveIndex(i),
+          });
+        });
       });
 
-      tl.from(".works-title", {
-        opacity: 0,
-        y: 50,
-        duration: 0.7,
-        ease: "power3.out",
-      }).from(".project-card", {
-        opacity: 0,
-        y: 30,
-        duration: 0.6,
-        ease: "power2.out",
-        stagger: 0.15,
-      });
+      mm.add(
+        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          gsap.utils.toArray(".project-row").forEach((row) => {
+            gsap.from(row, {
+              opacity: 0,
+              y: 30,
+              duration: 0.6,
+              ease: "power2.out",
+              scrollTrigger: { trigger: row, start: "top 85%" },
+            });
+          });
+        },
+      );
     },
     { scope: worksRef },
   );
 
   return (
-    <div id="works" ref={worksRef} className="py-16 md:py-24 lg:py-32">
-      <div className="px-[6%] sm:px-[8%] lg:px-[10%]">
-        <h1
-          className="works-title font-extrabold leading-[1.0] tracking-tight"
-          style={{ fontSize: "clamp(2.5rem, 7vw, 5.5rem)" }}
-        >
-          Proof of Work.
-        </h1>
-        <p
-          className="mt-4 text-white/50 max-w-[400px]"
-          style={{ fontSize: "clamp(0.9rem, 2vw, 1.1rem)" }}
-        >
-          A selection of projects built across web and on-chain.
-        </p>
-      </div>
+    <section
+      id="works"
+      ref={worksRef}
+      className="px-[6%] sm:px-[8%] lg:px-[10%] pt-28 pb-16 md:pb-24 lg:pb-32"
+    >
+      <h2
+        className="font-extrabold leading-[1.0] tracking-tight"
+        style={{ fontSize: "clamp(2.5rem, 7vw, 5.5rem)" }}
+      >
+        Proof of Work.
+      </h2>
+      <p
+        className="mt-4 text-ink/60 max-w-[400px]"
+        style={{ fontSize: "clamp(0.9rem, 2vw, 1.1rem)" }}
+      >
+        A selection of projects built across web and on-chain.
+      </p>
 
-      <div className="mt-16 md:mt-20 flex flex-col">
-        {projects.map((project, i) => (
-          <div
-            key={i}
-            className="project-card group px-[6%] sm:px-[8%] lg:px-[10%] py-10 md:py-14 flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-16 transition-colors duration-300"
-          >
-            <div className="lg:w-[38%] flex flex-col gap-4 shrink-0">
-              <span className="text-white/30 text-sm font-medium tracking-widest uppercase">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-
-              <h2
-                className="font-extrabold leading-none tracking-tight"
-                style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)" }}
-              >
-                {project.name}
-              </h2>
-
-              <p
-                className="text-white/60 leading-relaxed max-w-[420px]"
-                style={{ fontSize: "clamp(0.9rem, 1.8vw, 1.1rem)" }}
-              >
-                {project.desc}
-              </p>
-
+      <div className="mt-14 lg:mt-20 lg:flex lg:items-start">
+        <ul className="flex flex-col gap-14 lg:gap-0 lg:w-1/2">
+          {projects.map((project, i) => (
+            <li key={project.name} className="project-row">
               <a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-2 text-[aqua] font-medium w-fit border-b border-transparent hover:border-[aqua] transition-all duration-200"
-                style={{ fontSize: "clamp(0.95rem, 2vw, 1.15rem)" }}
+                data-cursor-label="View Live"
+                onFocus={() => setActiveIndex(i)}
+                onMouseMove={(e) => {
+                  const { x, y } = pointerRef.current;
+                  if (x === e.clientX && y === e.clientY) return;
+                  pointerRef.current = { x: e.clientX, y: e.clientY };
+                  setActiveIndex(i);
+                }}
+                className={`flex flex-col lg:py-[1.1vw] transition-colors duration-200 ${
+                  i === activeIndex ? "" : "lg:text-ink/50"
+                }`}
               >
-                View Live <Arrow className="text-lg" />
+                <img
+                  className="lg:hidden order-first mb-5 w-full aspect-[19/9] object-cover object-top border border-ink/10"
+                  src={project.img}
+                  alt={`Screenshot of ${project.name}`}
+                  loading="lazy"
+                />
+                <span className="flex items-baseline gap-4 lg:gap-6">
+                  <span className="text-sm font-medium tabular-nums opacity-70">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3
+                    className="font-extrabold leading-[1.1] tracking-tight"
+                    style={{ fontSize: "clamp(1.75rem, 3.6vw, 4rem)" }}
+                  >
+                    {project.name}
+                  </h3>
+                  <Arrow
+                    aria-hidden
+                    className="lg:hidden ml-auto shrink-0 self-center text-xl text-accent"
+                  />
+                </span>
+                <span className="lg:hidden mt-3 text-ink/60 leading-relaxed">
+                  {project.desc}
+                </span>
               </a>
-            </div>
+            </li>
+          ))}
+        </ul>
 
-            <div className="relative flex-1 rounded-xl overflow-hidden aspect-video lg:aspect-auto lg:h-[320px]">
+        <a
+          href={activeProject.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          data-cursor-label="View Live"
+          className="group hidden lg:block lg:w-1/2 sticky top-[calc(50vh-15vw)]"
+        >
+          <div className="relative aspect-[19/9] overflow-hidden bg-ink/5 border border-ink/10">
+            {projects.map((project, i) => (
               <img
-                className="absolute inset-0 w-full h-full object-cover opacity-40"
-                src={bg}
-                alt=""
-              />
-              <img
-                className="relative z-[2] w-full h-full object-contain p-6 transition-transform duration-500 group-hover:scale-[1.03]"
+                key={project.name}
+                className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ease-out motion-reduce:transition-none ${
+                  i === activeIndex ? "opacity-100" : "opacity-0"
+                }`}
                 src={project.img}
-                alt={project.name}
+                alt=""
+                loading="lazy"
               />
-            </div>
+            ))}
           </div>
-        ))}
+          <p className="mt-5 min-h-[5.5rem] text-ink/70 leading-relaxed max-w-[540px]">
+            {activeProject.desc}
+          </p>
+          <span className="mt-3 inline-flex items-center gap-1.5 text-accent font-medium">
+            View Live
+            <Arrow
+              aria-hidden
+              className="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+            />
+          </span>
+        </a>
       </div>
-    </div>
+    </section>
   );
 };
 
