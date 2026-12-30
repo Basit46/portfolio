@@ -15,22 +15,28 @@ export const projects = [
     link: "https://use-schedio.vercel.app/me/Basit",
   },
   {
-    name: "CoinVista",
-    desc: "An advanced crypto dashboard with real time asset tracking, live market analytics and AI powered insights. Built for serious traders.",
-    img: coinvista,
-    link: "https://coinvista-dashboard.vercel.app/",
-  },
-  {
     name: "AlignHR",
     desc: "Full-stack HR platform that puts payroll, attendance, leaves and employee management in one place. Built for teams that move fast.",
     img: alignhr,
     link: "https://align-hr.vercel.app/",
   },
   {
+    name: "Nigerian Discos",
+    desc: "A live map of Nigeria's power grid, showing how much electricity each DISCO is getting and what GENCOs are producing.",
+    img: discos,
+    link: "https://discos.basit.com.ng/",
+  },
+  {
     name: "Ilé Gida Ụlọ",
     desc: "An online exhibition of Nigerian architecture, from earthen palaces to modern towers.",
     img: naija,
     link: "https://naija.basit.com.ng/",
+  },
+  {
+    name: "CoinVista",
+    desc: "An advanced crypto dashboard with real time asset tracking, live market analytics and AI powered insights. Built for serious traders.",
+    img: coinvista,
+    link: "https://coinvista-dashboard.vercel.app/",
   },
   {
     name: "DCL Medical",
@@ -49,11 +55,5 @@ export const projects = [
     desc: "AI-powered VTU and bills payment platform handling airtime, data, electricity, and cable subscriptions through a conversational tool-calling layer",
     img: paylink,
     link: "https://paylink.basit.com.ng/",
-  },
-  {
-    name: "Nigerian Discos",
-    desc: "A live map of Nigeria's power grid, showing how much electricity each DISCO is getting and what GENCOs are producing.",
-    img: discos,
-    link: "https://discos.basit.com.ng/",
   },
 ];
