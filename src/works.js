@@ -38,18 +38,18 @@ export const projects = [
     img: coinvista,
     link: "https://coinvista-dashboard.vercel.app/",
   },
-  {
-    name: "DCL Medical",
-    desc: "A modern clinic website with an AI chat assistant, WhatsApp appointment booking, and a Sanity-powered CMS for publishing health articles and announcements.",
-    img: dcl,
-    link: "https://www.dclmedicalservices.com.ng",
-  },
-  {
-    name: "PulseMeter (WIP)",
-    desc: "A CRM built for solar energy businesses. Tracks customers, manages prepaid and postpaid billing, and gives operators full visibility over their entire user base.",
-    img: pulsemeter,
-    link: "https://staging-crm-admin-mu.vercel.app",
-  },
+  // {
+  //   name: "DCL Medical",
+  //   desc: "A modern clinic website with an AI chat assistant, WhatsApp appointment booking, and a Sanity-powered CMS for publishing health articles and announcements.",
+  //   img: dcl,
+  //   link: "https://www.dclmedicalservices.com.ng",
+  // },
+  // {
+  //   name: "PulseMeter (WIP)",
+  //   desc: "A CRM built for solar energy businesses. Tracks customers, manages prepaid and postpaid billing, and gives operators full visibility over their entire user base.",
+  //   img: pulsemeter,
+  //   link: "https://staging-crm-admin-mu.vercel.app",
+  // },
   {
     name: "PayLink",
     desc: "AI-powered VTU and bills payment platform handling airtime, data, electricity, and cable subscriptions through a conversational tool-calling layer",
